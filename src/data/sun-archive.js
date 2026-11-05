@@ -740,6 +740,177 @@ export const SUN_ARCHIVE = [
       "奖学金申请写作系统",
       "将多次成功申请背后的逻辑提炼为框架/模板产品。"
     ]
+  },
+  {
+    "id": "engineer-6",
+    "domain": "engineer",
+    "image": null,
+    "url": null,
+    "caseStudy": null,
+    "en": [
+      "CO₂–Solvent Flash Skid (Lab Rig Design)",
+      "Designed a bench-scale CO₂–solvent flash/absorption skid from Rev A to Rev C9: process design basis, P&ID, equipment list (EN/KR), plot plan, and a parametric 3D model that Blender Python rebuilds from one script, plus a 1:10 print kit. (Python · Blender)"
+    ],
+    "ko": [
+      "CO₂–용매 플래시 스키드 (실험 장치 설계)",
+      "벤치 규모 CO₂–용매 플래시/흡수 스키드를 Rev A부터 Rev C9까지 설계: 공정 설계 기준, P&ID, 기기 목록(영/한), 배치도, 스크립트 하나로 재생성되는 Blender Python 파라메트릭 3D 모델, 1:10 출력 키트. (Python · Blender)"
+    ],
+    "zh": [
+      "CO₂–溶剂闪蒸撬装（实验装置设计）",
+      "从 Rev A 到 Rev C9 设计台架规模 CO₂–溶剂闪蒸/吸收撬装：工艺设计基础、P&ID、设备清单（英/韩）、平面布置图，以及可由单个 Blender Python 脚本重建的参数化3D模型和1:10打印套件。（Python · Blender）"
+    ]
+  },
+  {
+    "id": "engineer-7",
+    "domain": "engineer",
+    "image": null,
+    "url": null,
+    "caseStudy": null,
+    "en": [
+      "DAC–RCC → Methanol: P&ID and Root-Cause Model",
+      "Desk design of a modular loop that captures CO₂ from air in a rotating packed bed, converts it electrochemically and feeds methanol synthesis: a five-sheet P&ID (Rev E) generated from Python with an interface register and HOLD list. A carbon/K/water mass balance with Pitzer speciation (PHREEQC) explains why absorbent inventory keeps growing, and was revised after an independent review. Screening only; nothing measured yet."
+    ],
+    "ko": [
+      "DAC–RCC → 메탄올: P&ID 및 근본 원인 모델",
+      "공기 중 CO₂를 회전 충전층에서 포집해 전기화학적으로 전환하고 메탄올 합성으로 보내는 모듈형 루프의 데스크 설계: Python으로 생성한 5장 P&ID(Rev E), 인터페이스 목록과 HOLD 목록 포함. Pitzer 종분화(PHREEQC)를 적용한 탄소/K/물 물질수지로 흡수제 재고가 계속 증가하는 원인을 설명했고, 독립 검토 후 수정. 스크리닝 단계이며 아직 측정값 없음."
+    ],
+    "zh": [
+      "DAC–RCC → 甲醇：P&ID 与根因模型",
+      "模块化回路的桌面设计：在旋转填充床中从空气捕集 CO₂，电化学转化后送入甲醇合成。用 Python 生成五张 P&ID（Rev E），含接口清单与 HOLD 清单。基于 Pitzer 形态计算（PHREEQC）的碳/钾/水物料衡算解释了吸收剂库存持续增长的原因，并在独立审查后修订。仅为筛选分析，尚无实测数据。"
+    ]
+  },
+  {
+    "id": "engineer-8",
+    "domain": "engineer",
+    "image": null,
+    "url": null,
+    "caseStudy": null,
+    "en": [
+      "Plastic-to-Monomer Pyrolysis Bricks (CEPL Design Competition)",
+      "Competition concept in progress: small, electrified, modular pyrolysis units for mixed PE/PP waste. Built the core reactor model — a CSTR with lumped polymer → wax → oil → gas kinetics and an energy balance in electric kW — giving about 0.65–0.73 kWh per kg of product at 1 t/day. (Python)"
+    ],
+    "ko": [
+      "플라스틱→단량체 열분해 브릭 (CEPL 설계 경진대회)",
+      "진행 중인 경진대회 콘셉트: 혼합 PE/PP 폐플라스틱용 소형 전기 구동 모듈형 열분해 장치. 고분자 → 왁스 → 오일 → 가스 집중 반응속도와 전력(kW) 에너지 수지를 포함한 CSTR 핵심 반응기 모델 구축 — 1 t/일 기준 제품 kg당 약 0.65–0.73 kWh. (Python)"
+    ],
+    "zh": [
+      "塑料制单体热解模块（CEPL 设计竞赛）",
+      "进行中的竞赛方案：面向混合 PE/PP 废塑料的小型电加热模块化热解装置。搭建核心反应器模型——含聚合物 → 蜡 → 油 → 气集总动力学及电功率（kW）能量衡算的 CSTR——在 1 吨/日下每千克产物约 0.65–0.73 kWh。（Python）"
+    ]
+  },
+  {
+    "id": "engineer-9",
+    "domain": "engineer",
+    "image": null,
+    "url": null,
+    "caseStudy": null,
+    "en": [
+      "Bayesian Calibration of a CO₂ Absorber Model",
+      "Calibrated a 21-parameter chemistry and mass-transfer model of an amine CO₂ absorber against lab, packed-column and rotating-packed-bed curves with MCMC, an AR(1) error model and explicit convergence gates, then carried the posterior through to absorber sizing with stated scope limits. Source data is unpublished, so only the method is shown. (Python · NumPy/SciPy · Numba · ArviZ)"
+    ],
+    "ko": [
+      "CO₂ 흡수탑 모델의 베이지안 보정",
+      "아민 CO₂ 흡수탑의 21개 매개변수 화학·물질전달 모델을 실험실, 충전탑, 회전 충전층 곡선에 대해 MCMC, AR(1) 오차 모델, 명시적 수렴 기준으로 보정하고, 사후분포를 흡수탑 크기 설계까지 연결(적용 범위 한계 명시). 원자료가 미공개이므로 방법만 소개. (Python · NumPy/SciPy · Numba · ArviZ)"
+    ],
+    "zh": [
+      "CO₂ 吸收塔模型的贝叶斯校准",
+      "用 MCMC、AR(1) 误差模型和明确的收敛判据，依据实验室、填料塔与旋转填充床曲线校准胺法 CO₂ 吸收塔的21参数化学与传质模型，并将后验分布用于吸收塔尺寸设计，同时注明适用范围。原始数据未公开，仅展示方法。（Python · NumPy/SciPy · Numba · ArviZ）"
+    ]
+  },
+  {
+    "id": "engineer-10",
+    "domain": "engineer",
+    "image": null,
+    "url": null,
+    "caseStudy": null,
+    "en": [
+      "Peng–Robinson VLE Calculator",
+      "Python EOS library and FastAPI web app: bubble/dew P and T, Michelsen stability test with Rachford–Rice flash, Pxy/Txy diagrams and fugacity coefficients for a 23-compound database. 91 tests pass, and results are validated against NIST ThermoML data. (Python · FastAPI · Plotly)"
+    ],
+    "ko": [
+      "Peng–Robinson 기액평형 계산기",
+      "Python 상태방정식 라이브러리와 FastAPI 웹앱: 기포점/이슬점 P·T, Michelsen 안정성 검사와 Rachford–Rice 플래시, Pxy/Txy 선도, 23개 화합물 데이터베이스의 퓨가시티 계수. 91개 테스트 통과, NIST ThermoML 데이터로 검증. (Python · FastAPI · Plotly)"
+    ],
+    "zh": [
+      "Peng–Robinson 汽液平衡计算器",
+      "Python 状态方程库与 FastAPI 网页应用：泡点/露点压力与温度、Michelsen 稳定性检验与 Rachford–Rice 闪蒸、Pxy/Txy 相图，以及23种化合物数据库的逸度系数。91项测试全部通过，并以 NIST ThermoML 数据验证。（Python · FastAPI · Plotly）"
+    ]
+  },
+  {
+    "id": "scholar-8",
+    "domain": "scholar",
+    "image": null,
+    "url": null,
+    "caseStudy": null,
+    "en": [
+      "Paper Replication: Bayesian Calibration of a CO₂ Pilot Plant",
+      "Re-implemented the full workflow of Kim et al. (Applied Energy, 2021) on synthetic data: eFAST sensitivity analysis over 16,614 runs, DNN surrogates, hybrid Bayesian MCMC, validation and R-hat/ESS diagnostics. It shows that several parameter sets fit equally well. Presented as a three.js camera-rail talk with live sliders. Synthetic data, for learning the method. (Python · PyTorch · three.js)"
+    ],
+    "ko": [
+      "논문 재현: CO₂ 파일럿 플랜트의 베이지안 보정",
+      "Kim et al. (Applied Energy, 2021)의 전체 워크플로를 합성 데이터로 재구현: 16,614회 eFAST 민감도 분석, DNN 대리모델, 하이브리드 베이지안 MCMC, 검증, R-hat/ESS 진단. 여러 매개변수 조합이 똑같이 잘 맞는다는 점을 보여줌. 실시간 슬라이더가 있는 three.js 카메라 레일 발표로 구성. 방법 학습용 합성 데이터. (Python · PyTorch · three.js)"
+    ],
+    "zh": [
+      "论文复现：CO₂ 中试装置的贝叶斯校准",
+      "用合成数据复现 Kim 等（Applied Energy, 2021）的完整流程：16,614次 eFAST 敏感性分析、DNN 代理模型、混合贝叶斯 MCMC、验证及 R-hat/ESS 诊断，表明多组参数拟合效果相同。以带实时滑块的 three.js 镜头轨道演示呈现。数据为合成数据，仅用于学习方法。（Python · PyTorch · three.js）"
+    ]
+  },
+  {
+    "id": "builder-8",
+    "domain": "builder",
+    "image": null,
+    "url": null,
+    "caseStudy": null,
+    "en": [
+      "Energy News × Markets: US, China and Korea",
+      "Collected three months of US and Chinese energy news (RSS, Selenium scraping) and market data (FRED, KRX, Yahoo), then tested whether Korean energy stocks follow US or Chinese peers with topic analysis and bootstrap correlations. A 28-check verification script and an auto-generated Word report come with it. Relevance labels were assigned by AI, not human coders. (Python · Selenium · pandas)"
+    ],
+    "ko": [
+      "에너지 뉴스 × 시장: 미국·중국·한국",
+      "미국·중국 에너지 뉴스 3개월치(RSS, Selenium 수집)와 시장 데이터(FRED, KRX, Yahoo)를 수집하고, 토픽 분석과 부트스트랩 상관분석으로 한국 에너지주가 미국과 중국 중 어느 쪽을 따르는지 검정. 28개 항목 검증 스크립트와 자동 생성 Word 보고서 포함. 관련성 라벨은 사람이 아닌 AI가 부여. (Python · Selenium · pandas)"
+    ],
+    "zh": [
+      "能源新闻 × 市场：美国、中国与韩国",
+      "收集三个月的中美能源新闻（RSS、Selenium 抓取）与市场数据（FRED、KRX、Yahoo），用主题分析和自助法相关性检验韩国能源股更跟随美国还是中国同行。附28项检查的验证脚本与自动生成的 Word 报告。相关性标签由 AI 而非人工标注。（Python · Selenium · pandas）"
+    ]
+  },
+  {
+    "id": "builder-9",
+    "domain": "builder",
+    "image": null,
+    "url": null,
+    "caseStudy": null,
+    "en": [
+      "Machine-Maintenance Planner",
+      "Simulator that links noisy sensor readings to maintenance decisions: a soft sensor estimates each machine's current efficiency, and the experiment tests whether that estimate lowers cost per useful unit produced. Fixed seeds and unit tests; all data synthetic. (Python · scikit-learn)"
+    ],
+    "ko": [
+      "설비 정비 계획기",
+      "잡음 있는 센서 값을 정비 결정과 연결하는 시뮬레이터: 소프트 센서로 각 설비의 현재 효율을 추정하고, 그 추정이 생산량 단위당 비용을 낮추는지 실험. 고정 시드와 단위 테스트, 모든 데이터는 합성. (Python · scikit-learn)"
+    ],
+    "zh": [
+      "设备维护规划器",
+      "将含噪传感器读数与维护决策关联的模拟器：用软测量估计每台设备的当前效率，并检验该估计能否降低单位有效产量成本。固定随机种子并配有单元测试，数据均为合成。（Python · scikit-learn）"
+    ]
+  },
+  {
+    "id": "builder-10",
+    "domain": "builder",
+    "image": null,
+    "url": null,
+    "caseStudy": null,
+    "en": [
+      "Local Research Harness",
+      "Command-line tool that keeps AI-assisted research reproducible: persistent records, evidence links, input snapshots, command runs, artifact versions, recorded reviews and release bundles, all as JSON. Standard-library Python, no server or API key. (Python)"
+    ],
+    "ko": [
+      "로컬 연구 하네스",
+      "AI 보조 연구의 재현성을 지키는 명령줄 도구: 기록, 근거 링크, 입력 스냅샷, 명령 실행, 산출물 버전, 검토 기록, 배포 번들을 모두 JSON으로 관리. 표준 라이브러리 Python만 사용, 서버·API 키 불필요. (Python)"
+    ],
+    "zh": [
+      "本地研究工具链",
+      "让 AI 辅助研究可复现的命令行工具：持久记录、证据链接、输入快照、命令运行、产出版本、审阅记录与发布包，全部以 JSON 输出。仅用 Python 标准库，无需服务器或 API 密钥。（Python）"
+    ]
   }
 ];
 
