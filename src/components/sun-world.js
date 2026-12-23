@@ -21,7 +21,7 @@ const COPY = {
     worldHint: 'Choose a place to explore', discover: 'Explore this work', selected: 'Selected place', proof: 'From this corner of my world',
     workEyebrow: '02 / THINGS THAT KEEP HELPING', workTitle: 'What I leave for<br>the next person.', workIntro: 'Tools to understand. Structures to build on. A path someone else can follow.',
     lifeDesc: 'A personal operating system, built around how I actually live and think.', rxnDesc: 'Making reaction engineering something you can explore and question.', palsDesc: 'Documented handovers and clearer coordination for the people who come next.',
-    caseStudy: 'Read the case study', palsLink: 'PALS leadership certificate', contactTitle: 'Let’s make the next<br>step a little easier.', email: 'Say hello', cv: 'Download CV', footer: '한태양 · Taeyang Han', back: 'Back to the top',
+    caseStudy: 'Read the case study', palsLink: 'PALS leadership certificate', contactTitle: 'Let’s make the next<br>step a little easier.', email: 'Say hello', cv: 'Download CV', footer: '한태양 · Taeyang Han', intranet: 'Intranet', back: 'Back to the top',
   },
   ko: {
     world: '나의 세계', work: '주요 작업', story: '나의 이야기', contact: '연락', menu: '메뉴', close: '메뉴 닫기', language: '언어',
@@ -33,7 +33,7 @@ const COPY = {
     worldHint: '궁금한 공간을 선택해 보세요', discover: '관련 작업 보기', selected: '선택한 공간', proof: '이 공간에서 하는 일',
     workEyebrow: '02 / 오래 도움이 되는 것들', workTitle: '다음 사람에게<br>남기는 것.', workIntro: '이해를 돕는 도구. 이어갈 수 있는 구조. 다른 사람도 따라갈 수 있는 길.',
     lifeDesc: '실제로 살고 생각하는 방식에 맞춰 만든 개인 생활 관리 시스템.', rxnDesc: '반응공학을 직접 탐색하고 질문할 수 있는 시뮬레이터.', palsDesc: '다음 임원단을 위해 남긴 인수인계 문서와 명확한 협업 절차.',
-    caseStudy: '제작 이야기 읽기', palsLink: 'PALS 회장 활동 증명서', contactTitle: '다음 걸음을<br>조금 더 쉽게, 함께.', email: '인사 건네기', cv: '이력서 다운로드', footer: '한태양 · Taeyang Han', back: '맨 위로',
+    caseStudy: '제작 이야기 읽기', palsLink: 'PALS 회장 활동 증명서', contactTitle: '다음 걸음을<br>조금 더 쉽게, 함께.', email: '인사 건네기', cv: '이력서 다운로드', footer: '한태양 · Taeyang Han', intranet: '인트라넷', back: '맨 위로',
   },
   zh: {
     world: '我的世界', work: '精选作品', story: '我的故事', contact: '联系', menu: '菜单', close: '关闭菜单', language: '语言',
@@ -45,7 +45,7 @@ const COPY = {
     worldHint: '选择一个地方，开始探索', discover: '探索相关作品', selected: '已选地点', proof: '这个角落里的实践',
     workEyebrow: '02 / 让帮助延续下去', workTitle: '留给<br>下一个人。', workIntro: '帮助理解的工具，可以接着用的结构，还有别人也能走的路。',
     lifeDesc: '按照我真实的生活与思考方式，搭建的个人生活管理系统。', rxnDesc: '让反应工程成为可以亲手探索、追问的东西。', palsDesc: '留下交接文档和清晰的协作流程，让下一届团队更容易接手。',
-    caseStudy: '阅读制作故事', palsLink: 'PALS 会长活动证明', contactTitle: '一起，让下一步<br>更容易一点。', email: '打个招呼', cv: '下载简历', footer: '한태양 · Taeyang Han', back: '回到顶部',
+    caseStudy: '阅读制作故事', palsLink: 'PALS 会长活动证明', contactTitle: '一起，让下一步<br>更容易一点。', email: '打个招呼', cv: '下载简历', footer: '한태양 · Taeyang Han', intranet: '内网', back: '回到顶部',
   },
 };
 
@@ -105,7 +105,7 @@ export function renderWork(c) {
 
 export function renderSunFooter(c,lang) {
   const cv={en:'/cv-en.pdf',zh:'/cv-zh.pdf',ko:'/cv.pdf'};
-  return `<footer class="sun-footer sun-section" id="contact">${sunMark()}<h2>${c.contactTitle}</h2><p class="sun-available">${c.available}</p><div class="sun-actions"><a class="sun-button sun-button-primary" href="mailto:ammarhakimikm03@gmail.com">${c.email} <span aria-hidden="true">↗</span></a><a class="sun-button" href="${cv[lang]}" download>${c.cv} <span aria-hidden="true">↓</span></a><button class="sun-button sun-copy-email">${c.copy}</button></div><p class="sun-email-address"><a href="mailto:ammarhakimikm03@gmail.com">ammarhakimikm03@gmail.com</a></p><p class="sun-copy-status" role="status"></p><details class="sun-cv-options"><summary>${c.cvMore}</summary><div><a href="/cv-en.pdf" download lang="en">English</a><a href="/cv-zh.pdf" download lang="zh-Hans">简体中文</a><a href="/cv-zh-hant.pdf" download lang="zh-Hant">繁體中文</a><a href="/cv.pdf" download lang="ko">한국어</a></div></details><div class="sun-footer-line"><span>${c.footer}</span><div><a href="https://github.com/scds7xdxnd-bit">GitHub ↗</a><a href="https://www.linkedin.com/in/khairul-ammar-hakimi">LinkedIn ↗</a><a href="https://xhslink.com/m/6pTVib4GbZU">小红书 ↗</a><a href="https://private-brain-rho.vercel.app">Private Brain ↗</a><a href="#top">${c.back} ↑</a></div></div></footer>`;
+  return `<footer class="sun-footer sun-section" id="contact">${sunMark()}<h2>${c.contactTitle}</h2><p class="sun-available">${c.available}</p><div class="sun-actions"><a class="sun-button sun-button-primary" href="mailto:ammarhakimikm03@gmail.com">${c.email} <span aria-hidden="true">↗</span></a><a class="sun-button" href="${cv[lang]}" download>${c.cv} <span aria-hidden="true">↓</span></a><button class="sun-button sun-copy-email">${c.copy}</button></div><p class="sun-email-address"><a href="mailto:ammarhakimikm03@gmail.com">ammarhakimikm03@gmail.com</a></p><p class="sun-copy-status" role="status"></p><details class="sun-cv-options"><summary>${c.cvMore}</summary><div><a href="/cv-en.pdf" download lang="en">English</a><a href="/cv-zh.pdf" download lang="zh-Hans">简体中文</a><a href="/cv-zh-hant.pdf" download lang="zh-Hant">繁體中文</a><a href="/cv.pdf" download lang="ko">한국어</a></div></details><div class="sun-footer-line"><span>${c.footer}</span><div><a href="https://github.com/scds7xdxnd-bit">GitHub ↗</a><a href="https://www.linkedin.com/in/khairul-ammar-hakimi">LinkedIn ↗</a><a href="https://xhslink.com/m/6pTVib4GbZU">小红书 ↗</a><a href="https://private-brain-rho.vercel.app">Private Brain ↗</a><a href="/intranet" rel="nofollow">${c.intranet}</a><a href="#top">${c.back} ↑</a></div></div></footer>`;
 }
 
 export function renderSunPage(lang='en', selected='engineer') {

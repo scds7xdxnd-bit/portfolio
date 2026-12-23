@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research log</title><meta name="robots" content="noindex"><meta name="theme-color" content="#253b32">
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;700&display=swap">
+<style>
+:root{--green:#253b32;--paper:#fcf9f1;--card:#fff;--ink:#24271f;--muted:#626052;--line:#ded8c8;--sun:#ffd859;--link:#1f5f80;--dead:#9b3a22;--deadbg:#fbeae3}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 'DM Sans','Noto Sans KR',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--link)}
+:focus-visible{outline:3px solid #26688b;outline-offset:2px}
+header{background:var(--green);color:#fff7e6;position:sticky;top:0;z-index:5}
+.bar{max-width:1080px;margin:auto;padding:0 20px;display:flex;align-items:center;gap:4px 20px;min-height:60px;flex-wrap:wrap}
+h1{font-size:18px;margin:0;font-weight:600}
+nav{display:flex;gap:4px;margin-right:auto}
+nav a{color:#d5dfd8;text-decoration:none;padding:10px;font-size:14px;border-bottom:3px solid transparent}
+nav a[aria-current]{color:#fff;border-color:var(--sun)}
+main{max-width:1080px;margin:auto;padding:24px 20px 80px}
+.btn{border:1px solid #bdb6a3;background:var(--card);border-radius:6px;padding:0 14px;min-height:42px;font-size:14px;font-weight:500;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;justify-content:center}
+.btn:hover{border-color:var(--ink)}
+.btn:disabled{opacity:.55;cursor:default}
+.pri{background:var(--sun);border-color:var(--sun);font-weight:600}
+.quiet{border-color:transparent;background:none;color:var(--link);padding:0 8px}
+.danger{color:var(--dead)}
+input,select,textarea{width:100%;border:1px solid #bdb6a3;border-radius:6px;background:var(--card);padding:9px 11px;min-height:42px}
+textarea{resize:vertical;min-height:84px;display:block}
+input[type=checkbox]{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--green);flex:none}
+::placeholder{color:#8b8776}
+.filters{display:grid;grid-template-columns:1fr 160px 160px;gap:10px;margin-bottom:8px}
+.under{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;color:var(--muted);font-size:14px;margin-bottom:12px}
+.under .sp{margin-right:auto}
+.notice{padding:12px 14px;border-radius:6px;background:#fff0b8;margin-bottom:16px}
+.notice.bad{background:var(--deadbg);color:#74260f}
+.notice .btn{margin-left:8px}
+.item{border-top:1px solid var(--line)}
+.item:last-child{border-bottom:1px solid var(--line)}
+.item summary{display:grid;grid-template-columns:104px 1fr auto;gap:4px 20px;padding:16px 0;cursor:pointer;list-style:none;align-items:start}
+summary::-webkit-details-marker{display:none}
+.item summary:hover h2{text-decoration:underline;text-underline-offset:3px}
+.when{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.item h2{font-size:16px;line-height:1.4;margin:0;font-weight:600;overflow-wrap:anywhere}
+.sub{font-size:14px;color:var(--muted);margin:3px 0 0;overflow-wrap:anywhere}
+.tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.chip{font-size:12.5px;font-weight:500;border-radius:4px;padding:2px 8px;background:#ece7da;white-space:nowrap}
+.s-progress{background:#fff0b8}.s-verified{background:#d9eadf;color:#17452d}.s-superseded{text-decoration:line-through;color:var(--muted)}.dead{background:var(--deadbg);color:var(--dead)}
+.full{padding:0 0 20px 124px;display:grid;gap:18px}
+.full h3,.edit legend{font-size:14px;font-weight:600;margin:0 0 4px;padding:0}
+.full p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.full ul{margin:0;padding-left:18px}.full li{overflow-wrap:anywhere;margin-bottom:3px}
+.full code{font-size:13px;background:#f1ecdf;padding:1px 5px;border-radius:3px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-weight:600;padding:8px 14px 8px 0;border-bottom:1px solid #bdb6a3;white-space:nowrap}
+td{padding:9px 14px 9px 0;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.todo{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line);align-items:flex-start}
+.todo label{flex:1;cursor:pointer;overflow-wrap:anywhere}
+.todo.done label{color:var(--muted);text-decoration:line-through}
+.empty{padding:56px 0;text-align:center;color:var(--muted)}
+.empty h2{color:var(--ink);font-size:20px;margin:0 0 6px}.empty p{margin:0 auto 18px;max-width:44ch}
+.edit{max-width:820px;margin:auto}
+.edit>h2{font-size:22px;margin:0 0 20px;letter-spacing:-.01em}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:20px 0 24px;min-width:0}
+.edit legend{float:left;width:100%;font-size:16px;margin-bottom:12px}
+.edit legend+*{clear:both}
+.lab{display:block;min-width:0;font-size:14px;font-weight:500}
+.lab>input,.lab>select,.lab>textarea{margin-top:5px;font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stack{display:grid;gap:14px}
+.row{display:grid;gap:8px;padding:12px;border:1px solid var(--line);border-radius:6px;background:#f7f3e8;margin-bottom:10px}
+.row.searches{grid-template-columns:1fr 2fr}.row.sources{grid-template-columns:1fr 1fr}.row.numbers{grid-template-columns:2fr 1fr 1fr 2fr}
+.row .end{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.check{display:flex;align-items:center;gap:9px;font-size:14px;cursor:pointer}
+.seen{grid-column:1/-1;font-size:14px;color:var(--dead)}
+.save{position:sticky;bottom:0;background:var(--paper);border-top:1px solid var(--line);padding:14px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.save span{font-size:14px;color:var(--muted)}
+dialog{border:0;border-radius:8px;padding:22px;max-width:380px;box-shadow:0 12px 50px #0005}
+dialog h2{font-size:18px;margin:0 0 6px}dialog p{margin:0 0 18px}
+dialog::backdrop{background:#24271f99}
+@media(max-width:720px){
+ .bar{padding:8px 16px 0;min-height:0}nav{order:3;width:100%;margin:0 -10px}h1{margin-right:auto}
+ main{padding:16px 16px 80px}
+ input,select,textarea{font-size:16px}
+ .filters{grid-template-columns:1fr 1fr}.filters>:first-child{grid-column:1/-1}
+ .item summary{grid-template-columns:1fr auto}.item summary .what{grid-column:1/-1;grid-row:2}
+ .full{padding-left:0}
+ .grid{grid-template-columns:1fr 1fr}.row.searches,.row.sources{grid-template-columns:1fr}.row.numbers{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<header><div class="bar"><h1>Research log</h1>
+<nav aria-label="Views"><a href="#log">Log</a><a href="#searches">Searches</a><a href="#next">Next actions</a></nav>
+<a class="btn pri" href="#new" id="newbtn">New entry</a></div></header>
+<main id="main"><p class="empty" role="status">Loading your log…</p></main>
+<dialog id="dlg"><h2></h2><p></p><form method="dialog" class="acts"><button class="btn danger" value="yes"></button><button class="btn" value="no" autofocus>Keep it</button></form></dialog>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],main=$('#main');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const STATUS={toread:['To read',''],progress:['In progress','s-progress'],verified:['Verified','s-verified'],superseded:['Superseded','s-superseded']};
+const ROWS={
+ searches:{f:[['tool','Database or tool','Scopus, NIST, Google Scholar'],['query','Query','Exactly what you typed'],['filters','Filters','Years, type, field'],['result','What came back','Hits, and which were useful']],add:'Add a search'},
+ sources:{f:[['citation','Citation','Author, year, title'],['link','DOI or URL','10.1021/…'],['version','Version or run parameters','Commit, seed, settings'],['path','File path','data/raw/set1.csv']],add:'Add a source'},
+ numbers:{f:[['name','Quantity','RMSE in T'],['value','Value','0.12'],['unit','Unit','K'],['note','Assumption or condition','At 1 atm']],add:'Add a number'}};
+let log=[],sheetUrl='',q={text:'',status:'',tag:''},open=new Set(),flash='';
+
+async function api(action,body={}){
+ let r;try{r=await fetch('/intranet/api/'+action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});}
+ catch{throw new Error('No connection. Try again.');}
+ if(r.status===401){const e=new Error('You were signed out. Reload the page to sign in: your draft is kept on this device.');throw e;}
+ const d=await r.json().catch(()=>({error:'The server sent an unexpected reply.'}));
+ if(!r.ok)throw new Error(d.error||'Something went wrong.');return d;}
+const draft={key:'intranet-draft',get(){try{return JSON.parse(localStorage.getItem(this.key))}catch{return null}},set(v){try{localStorage.setItem(this.key,JSON.stringify(v))}catch{}},clear(){try{localStorage.removeItem(this.key)}catch{}}};
+const pad=n=>String(n).padStart(2,'0'),local=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const day=s=>{const d=new Date(s);return isNaN(d)?'':d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};
+const time=s=>String(s||'').slice(11,16);
+const byDate=()=>log.sort((a,b)=>String(b.date).localeCompare(String(a.date))||String(b.id).localeCompare(String(a.id)));
+const norm=s=>String(s||'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const href=v=>{v=String(v||'').trim();if(/^https?:\/\//i.test(v))return v;const m=v.match(/^(?:doi:\s*)?(10\.\d{4,}\/\S+)$/i);return m?'https://doi.org/'+m[1]:''};
+const link=v=>href(v)?`<a href="${esc(href(v))}" target="_blank" rel="noopener noreferrer">${esc(v)}</a>`:esc(v);
+const hay=e=>JSON.stringify([e.id,e.tag,STATUS[e.status]?.[0],e.goal,e.findings,e.quotes,e.changed,e.uncertain,e.next,e.supersededBy,...['searches','sources','numbers'].map(k=>(e[k]||[]).map(r=>Object.values(r)))]).toLowerCase();
+const hours=a=>Math.round(a.reduce((s,e)=>s+(Number(e.hours)||0),0)*10)/10;
+const n=(c,w)=>`${c} ${w}${c===1?'':w.endsWith('h')?'es':'s'}`;
+const chip=e=>`<span class="chip ${STATUS[e.status]?.[1]||''}">${STATUS[e.status]?.[0]||esc(e.status)}</span>`;
+
+function shown(){const w=q.text.toLowerCase().split(/\s+/).filter(Boolean);return log.filter(e=>(!q.status||e.status===q.status)&&(!q.tag||e.tag===q.tag)&&(!w.length||(h=>w.every(x=>h.includes(x)))(hay(e))));}
+const tags=()=>[...new Set(log.map(e=>e.tag).filter(Boolean))].sort();
+const block=(t,v)=>v?`<section><h3>${t}</h3><p>${esc(v)}</p></section>`:'';
+function full(e){return `<div class="full">
+${e.supersededBy?`<p>Replaced by ${esc(e.supersededBy)}.</p>`:''}
+${e.searches?.length?`<section class="scroll"><h3>Search trail</h3>${searchTable(e.searches.map(s=>[s]))}</section>`:''}
+${e.sources?.length?`<section><h3>Sources</h3><ul>${e.sources.map(s=>`<li>${[esc(s.citation),s.link&&link(s.link),esc(s.version),s.path&&`<code>${esc(s.path)}</code>`].filter(Boolean).join(', ')}</li>`).join('')}</ul></section>`:''}
+${e.numbers?.length?`<section class="scroll"><h3>Key numbers</h3><table><tr><th>Quantity</th><th>Value</th><th>Assumption or condition</th></tr>${e.numbers.map(x=>`<tr><td>${esc(x.name)}</td><td class="num">${esc(x.value)} ${esc(x.unit)}</td><td>${esc(x.note)}</td></tr>`).join('')}</table></section>`:''}
+${block('Findings',e.findings)}${block('Quotes',e.quotes)}${block('What changed',e.changed)}${block('Open uncertainties',e.uncertain)}${block(e.nextDone?'Next action (done)':'Next action',e.next)}
+<div class="acts"><a class="btn" href="#edit/${esc(e.uid)}">Edit</a><button class="btn quiet danger" data-del="${esc(e.uid)}">Delete</button></div></div>`;}
+const searchTable=(rows,withId)=>`<table><tr>${withId?'<th>Entry</th>':''}<th>Where</th><th>Query</th><th>Filters</th><th>What came back</th></tr>${rows.map(([s,e])=>`<tr>${withId?`<td class="num"><a href="#log/${esc(e.uid)}">${esc(e.id)}</a><br><span class="when">${day(e.date)}</span></td>`:''}<td>${esc(s.tool)}</td><td>${esc(s.query)}</td><td>${esc(s.filters)}</td><td>${s.dead?'<span class="chip dead">Dead end</span> ':''}${esc(s.result)}</td></tr>`).join('')}</table>`;
+
+function items(){const a=shown();
+ $('#count').textContent=`${n(a.length,'entry').replace('entrys','entries')}, ${hours(a)} h`;
+ $('#items').innerHTML=a.length?a.map(e=>`<details class="item" data-uid="${esc(e.uid)}" ${open.has(e.uid)?'open':''}><summary><span class="when">${day(e.date)}<br>${esc(e.id)}</span><span class="what"><h2>${esc(e.goal)}</h2><p class="sub">${esc(e.changed||e.findings||'').slice(0,160)}</p></span><span class="tags">${e.tag?`<span class="chip">${esc(e.tag)}</span>`:''}${chip(e)}</span></summary>${full(e)}</details>`).join(''):'<div class="empty"><h2>No entries match</h2><p>Try fewer words or clear the filters.</p></div>';
+ $$('.item').forEach(d=>d.addEventListener('toggle',()=>d.open?open.add(d.dataset.uid):open.delete(d.dataset.uid)));}
+function viewLog(){
+ if(!log.length){main.innerHTML='<div class="empty"><h2>Your log is empty</h2><p>Log one work session: the question, where you searched, what you found and what you do next.</p><a class="btn pri" href="#new">Write the first entry</a></div>';return;}
+ main.innerHTML=`<div class="filters"><input type="search" id="text" aria-label="Search the log" placeholder="Search everything" value="${esc(q.text)}">
+<select id="fs" aria-label="Status"><option value="">Any status</option>${Object.entries(STATUS).map(([k,v])=>`<option value="${k}" ${q.status===k?'selected':''}>${v[0]}</option>`).join('')}</select>
+<select id="ft" aria-label="Tag"><option value="">Any tag</option>${tags().map(t=>`<option ${q.tag===t?'selected':''}>${esc(t)}</option>`).join('')}</select></div>
+<div class="under"><span id="count" class="sp" role="status"></span><button class="btn quiet" data-x="week">Copy last 7 days</button><button class="btn quiet" data-x="md">Download Markdown</button><button class="btn quiet" data-x="csv">Download CSV</button>${/^https:\/\/docs\.google\.com\//.test(sheetUrl)?`<a class="btn quiet" href="${esc(sheetUrl)}" target="_blank" rel="noopener">Open in Drive</a>`:''}<button class="btn quiet" data-x="out">Sign out</button></div><div id="items"></div>`;
+ $('#text').oninput=e=>{q.text=e.target.value;items()};$('#fs').onchange=e=>{q.status=e.target.value;items()};$('#ft').onchange=e=>{q.tag=e.target.value;items()};items();}
+function viewSearches(){
+ const all=log.flatMap(e=>(e.searches||[]).map(s=>[s,e]));
+ if(!all.length){main.innerHTML='<div class="empty"><h2>No searches logged yet</h2><p>Every search you add to an entry shows up here, dead ends included, so you can check before repeating one.</p></div>';return;}
+ main.innerHTML=`<div class="filters"><input type="search" id="text" aria-label="Find a search" placeholder="Have I searched this before?"><label class="check"><input type="checkbox" id="only">Dead ends only</label></div><div id="t" class="scroll"></div>`;
+ const draw=()=>{const w=norm($('#text').value).split(' ').filter(Boolean),a=all.filter(([s])=>(!$('#only').checked||s.dead)&&w.every(x=>norm(Object.values(s).join(' ')).includes(x)));$('#t').innerHTML=a.length?searchTable(a,true):'<div class="empty"><h2>No match</h2><p>You have not logged a search like this.</p></div>';};
+ $('#text').oninput=$('#only').onchange=draw;draw();}
+function viewNext(){
+ const a=log.filter(e=>e.next&&e.status!=='superseded'),row=e=>`<div class="todo ${e.nextDone?'done':''}"><input type="checkbox" id="t-${esc(e.uid)}" data-done="${esc(e.uid)}" ${e.nextDone?'checked':''}><label for="t-${esc(e.uid)}">${esc(e.next)}</label><a class="when" href="#log/${esc(e.uid)}">${esc(e.id)}</a></div>`;
+ const todo=a.filter(e=>!e.nextDone),done=a.filter(e=>e.nextDone);
+ main.innerHTML=a.length?(todo.length?todo.map(row).join(''):'<div class="empty"><h2>Nothing left to do</h2><p>The next action from each new entry lands here.</p></div>')+(done.length?`<details style="margin-top:28px"><summary class="btn">Show ${done.length} done</summary>${done.map(row).join('')}</details>`:''):'<div class="empty"><h2>No next actions yet</h2><p>The next action from each entry lands here until you tick it off.</p></div>';}
+
+const blank=()=>({uid:'u-'+(crypto.randomUUID?.()||Date.now()+'-'+Math.random().toString(36).slice(2)),date:local(new Date()),status:'progress',searches:[{}],sources:[{}],numbers:[{}]});
+function rowHtml(k,r={}){return `<div class="row ${k}" data-k="${k}">${ROWS[k].f.map(([f,l,p])=>`<label class="lab">${l}<input data-f="${f}" placeholder="${esc(p)}" value="${esc(r[f])}"></label>`).join('')}<div class="seen" role="status" hidden></div><div class="end">${k==='searches'?`<label class="check"><input type="checkbox" data-f="dead" ${r.dead?'checked':''}>Dead end</label>`:'<span></span>'}<button type="button" class="btn quiet danger" data-rm>Remove</button></div></div>`;}
+function viewEdit(e,isNew,restored){
+ const ta=(k,l,p)=>`<label class="lab">${l}<textarea name="${k}" placeholder="${esc(p)}">${esc(e[k])}</textarea></label>`;
+ const rows=k=>`<div data-rows="${k}">${(e[k]?.length?e[k]:[{}]).map(r=>rowHtml(k,r)).join('')}</div><button type="button" class="btn" data-add="${k}">${ROWS[k].add}</button>`;
+ main.innerHTML=`<form class="edit" novalidate><h2>${isNew?'New entry':'Edit '+esc(e.id)}</h2>
+${restored?'<div class="notice">Your unsaved draft is back. <button type="button" class="btn" data-discard>Discard it</button></div>':''}
+<fieldset class="stack"><label class="lab">Goal or question<textarea name="goal" placeholder="The exact sub-question or hypothesis for this session">${esc(e.goal)}</textarea></label>
+<div class="grid"><label class="lab">Date and time<input type="datetime-local" name="date" value="${esc(e.date)}"></label><label class="lab">Tag<input name="tag" list="tags" placeholder="Project or workstream" value="${esc(e.tag)}"><datalist id="tags">${tags().map(t=>`<option value="${esc(t)}">`).join('')}</datalist></label>
+<label class="lab">Status<select name="status">${Object.entries(STATUS).map(([k,v])=>`<option value="${k}" ${e.status===k?'selected':''}>${v[0]}</option>`).join('')}</select></label><label class="lab">Hours<input type="number" name="hours" min="0" max="24" step="0.25" inputmode="decimal" value="${esc(e.hours)}"></label></div>
+<label class="lab" id="sup">Replaced by<select name="supersededBy"><option value="">Not linked</option>${log.filter(x=>x.uid!==e.uid).map(x=>`<option value="${esc(x.id)}" ${e.supersededBy===x.id?'selected':''}>${esc(x.id)}: ${esc(x.goal).slice(0,70)}</option>`).join('')}</select></label></fieldset>
+<fieldset><legend>Search trail</legend>${rows('searches')}</fieldset>
+<fieldset><legend>Sources and provenance</legend>${rows('sources')}</fieldset>
+<fieldset><legend>Findings</legend>${rows('numbers')}<div class="stack" style="margin-top:16px">${ta('findings','What you found, including what failed','Raw output, observations, failed runs')}${ta('quotes','Brief quotes','Exact words, with the page number')}</div></fieldset>
+<fieldset><legend>Decision and next step</legend><div class="stack">${ta('changed','What changed in your model or outline, and why','')}${ta('uncertain','Open uncertainties','')}${ta('next','Next concrete action','One thing you can start without thinking')}</div></fieldset>
+<div class="notice bad" id="err" role="alert" hidden></div>
+<div class="save"><button class="btn pri">Save entry</button><a class="btn" href="#log">Close</a><span id="state" role="status"></span></div></form>`;
+ const f=$('form.edit'),sup=()=>{$('#sup').hidden=f.elements.status.value!=='superseded'};sup();
+ const read=()=>{const o={...e};for(const k of ['goal','date','tag','status','hours','supersededBy','findings','quotes','changed','uncertain','next'])o[k]=f.elements[k].value.trim();
+  if(o.status!=='superseded')o.supersededBy='';if(o.next!==(e.next||''))o.nextDone=false;
+  for(const k in ROWS)o[k]=$$(`[data-rows="${k}"] .row`).map(r=>Object.fromEntries($$('[data-f]',r).map(i=>[i.dataset.f,i.type==='checkbox'?i.checked:i.value.trim()]).filter(([,v])=>v))).filter(r=>Object.keys(r).length);return o;};
+ const seen=row=>{const v=norm($('[data-f=query]',row).value),box=$('.seen',row),hit=v.length>2&&log.filter(x=>x.uid!==e.uid).flatMap(x=>(x.searches||[]).map(s=>[s,x])).find(([s])=>norm(s.query)===v);
+  box.hidden=!hit;if(hit)box.textContent=`You ran this search on ${day(hit[1].date)} (${hit[1].id})${hit[0].tool?' in '+hit[0].tool:''}${hit[0].dead?'. It was a dead end':''}${hit[0].result?': '+hit[0].result:'.'}`;};
+ const keep=()=>{draft.set({isNew,entry:read()});$('#state').textContent='Draft kept on this device';};
+ f.addEventListener('input',ev=>{if(ev.target.dataset.f==='query')seen(ev.target.closest('.row'));sup();keep();});
+ f.addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)return;
+  if(t.dataset.add){const box=$(`[data-rows="${t.dataset.add}"]`);box.insertAdjacentHTML('beforeend',rowHtml(t.dataset.add));$('input',box.lastElementChild).focus();}
+  else if('rm'in t.dataset){t.closest('.row').remove();keep();}
+  else if('discard'in t.dataset){draft.clear();if(isNew)viewEdit(blank(),true);else route();}});
+ f.addEventListener('submit',async ev=>{ev.preventDefault();const o=read(),err=$('#err'),b=$('.pri',f);err.hidden=true;
+  if(!o.goal){err.textContent='Write the goal or question first.';err.hidden=false;f.elements.goal.focus();return;}
+  if(!o.date)o.date=local(new Date());
+  b.disabled=true;$('#state').textContent='Saving to Drive…';
+  try{const {entry}=await api('save',{entry:o});log=log.filter(x=>x.uid!==entry.uid);log.push(entry);byDate();draft.clear();open.add(entry.uid);flash=`${entry.id} saved to your Drive.`;q={text:'',status:'',tag:''};location.hash='#log';}
+  catch(x){err.textContent=x.message;err.hidden=false;$('#state').textContent='Not saved. Draft kept on this device';b.disabled=false;}});
+ if(isNew&&!restored&&matchMedia('(min-width:721px)').matches)f.elements.goal.focus();}
+
+function route(){const [v,id]=location.hash.slice(1).split('/'),d=draft.get();
+ $$('nav a').forEach(a=>a.getAttribute('href')==='#'+(v||'log')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ $('#newbtn').hidden=v==='new'||v==='edit';scrollTo(0,0);
+ if(v==='new'){const r=d?.isNew?d.entry:null;return viewEdit(r||blank(),true,!!r);}
+ if(v==='edit'){const e=log.find(x=>x.uid===id);if(e){const r=d&&!d.isNew&&d.entry.uid===id?{...d.entry,updatedAt:e.updatedAt}:null;return viewEdit(r||e,false,!!r);}}
+ if(v==='searches')return viewSearches();if(v==='next')return viewNext();
+ if(id){open.add(id);q={text:'',status:'',tag:''};}
+ viewLog();if(flash){main.insertAdjacentHTML('afterbegin',`<div class="notice" role="status">${esc(flash)}</div>`);flash='';}
+ if(id)$(`[data-uid="${CSS.escape(id)}"]`)?.scrollIntoView({block:'center'});}
+
+function md(a){const l=(t,v)=>v?`\n**${t}:** ${v}\n`:'',bits=(...p)=>p.filter(Boolean).join(' | '),li=(t,r,f)=>r?.length?`\n**${t}**\n\n${r.map(x=>'- '+f(x)).join('\n')}\n`:'';
+ return a.map(e=>`## ${e.id}: ${e.goal}\n\n${[day(e.date)+' '+time(e.date),e.tag,STATUS[e.status]?.[0]+(e.supersededBy?' by '+e.supersededBy:''),e.hours&&e.hours+' h'].filter(Boolean).join(' | ')}\n${li('Search trail',e.searches,s=>(s.dead?'[dead end] ':'')+bits(s.tool,s.query,s.filters,s.result))}${li('Sources',e.sources,s=>bits(s.citation,s.link,s.version,s.path))}${li('Key numbers',e.numbers,x=>bits([x.name,x.value].filter(Boolean).join(' = ')+(x.unit?' '+x.unit:''),x.note))}${l('Findings',e.findings)}${l('Quotes',e.quotes)}${l('What changed',e.changed)}${l('Open uncertainties',e.uncertain)}${l(e.nextDone?'Next action (done)':'Next action',e.next)}`).join('\n');}
+function csv(a){const c=v=>{v=String(v??'');if(/^[=+\-@]/.test(v)&&isNaN(v))v="'"+v;return `"${v.replace(/"/g,'""')}"`},j=(r,f)=>(r||[]).map(f).join('\n'),b=o=>Object.entries(o).filter(([k])=>k!=='dead').map(([,v])=>v).join(' | ');
+ return '\ufeff'+[['ID','Date','Tag','Status','Superseded by','Hours','Goal','Searches','Dead ends','Sources','Key numbers','Findings','Quotes','What changed','Open uncertainties','Next action','Next done'],...a.map(e=>[e.id,String(e.date).replace('T',' '),e.tag,STATUS[e.status]?.[0],e.supersededBy,e.hours,e.goal,j(e.searches?.filter(s=>!s.dead),b),j(e.searches?.filter(s=>s.dead),b),j(e.sources,b),j(e.numbers,b),e.findings,e.quotes,e.changed,e.uncertain,e.next,e.nextDone?'yes':''])].map(r=>r.map(c).join(',')).join('\r\n');}
+function save(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
+const ask=(t,p,y)=>new Promise(r=>{const d=$('#dlg');$('h2',d).textContent=t;$('p',d).textContent=p;$('.danger',d).textContent=y;d.returnValue='no';d.onclose=()=>r(d.returnValue==='yes');d.showModal();});
+const fail=x=>{$('#fail')?.remove();main.insertAdjacentHTML('afterbegin',`<div class="notice bad" id="fail" role="alert">${esc(x.message)}</div>`);scrollTo(0,0)};
+
+main.addEventListener('click',async ev=>{const t=ev.target.closest('button');if(!t)return;
+ if(t.dataset.del){const e=log.find(x=>x.uid===t.dataset.del);if(!await ask(`Delete ${e.id}?`,'It leaves the log. A copy stays in the History tab of your Drive sheet. If newer work replaced it, mark it Superseded instead.','Delete'))return;
+  t.disabled=true;try{await api('delete',{uid:e.uid});log=log.filter(x=>x!==e);flash=`${e.id} deleted.`;route();}catch(x){fail(x);t.disabled=false;}}
+ const a=shown(),stamp=local(new Date()).slice(0,10);
+ if(t.dataset.x==='md')save(`research-log-${stamp}.md`,'# Research log\n\n'+md(a),'text/markdown');
+ if(t.dataset.x==='csv')save(`research-log-${stamp}.csv`,csv(a),'text/csv');
+ if(t.dataset.x==='week'){const from=new Date();from.setDate(from.getDate()-6);const w=log.filter(e=>String(e.date).slice(0,10)>=local(from).slice(0,10)).reverse(),text=`# Last 7 days: ${hours(w)} h, ${w.length} logged\n\n${md(w)}`;
+  try{await navigator.clipboard.writeText(text);t.textContent='Copied';setTimeout(()=>t.textContent='Copy last 7 days',1800);}catch{save(`last-7-days-${stamp}.md`,text,'text/markdown');}}
+ if(t.dataset.x==='out'){try{await api('logout');location.href='/intranet';}catch(x){fail(x)}}});
+main.addEventListener('change',async ev=>{const t=ev.target;if(!t.dataset.done)return;const e=log.find(x=>x.uid===t.dataset.done);t.disabled=true;
+ try{const r=await api('save',{entry:{...e,nextDone:t.checked}});log[log.indexOf(e)]=r.entry;viewNext();}catch(x){t.checked=!t.checked;t.disabled=false;fail(x);}});
+addEventListener('hashchange',route);
+async function start(){try{const d=await api('list');log=d.entries;sheetUrl=d.sheetUrl||'';byDate();route();}
+ catch(x){main.innerHTML=`<div class="empty"><h2>Your log did not load</h2><p>${esc(x.message)}</p><button class="btn pri" onclick="location.reload()">Try again</button></div>`;}}
+start();
+</script>
+</body>
+</html>

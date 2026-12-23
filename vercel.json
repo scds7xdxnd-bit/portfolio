@@ -10,6 +10,11 @@
   "functions": {
     "api/mcp.js":    { "maxDuration": 10 },
     "api/status.js": { "maxDuration": 15 },
-    "api/github.js": { "maxDuration": 10 }
-  }
+    "api/github.js": { "maxDuration": 10 },
+    "api/intranet.js": { "maxDuration": 30, "includeFiles": "intranet/*.html" }
+  },
+  "rewrites": [
+    { "source": "/intranet", "destination": "/api/intranet" },
+    { "source": "/intranet/api/:action", "destination": "/api/intranet?action=:action" }
+  ]
 }
